@@ -1,0 +1,99 @@
+SAMPLE EPC CONTRACT (TEST DATA - GENERATED FOR PoC DEMONSTRATION)
+Project: Construction of Pipeline Booster Station - Package 4
+Contract Value: SAR 180,000,000
+This document mimics the structure and language style of Saudi Aramco General Terms
+and Conditions (GTC) / General Purchasing Conditions (GPC) contracts. It is NOT a real
+Aramco document. It is used solely to test the Contract Risk Analyzer pipeline.
+
+CLAUSE 3.1 - SCOPE OF WORK
+Contractor shall perform all engineering, procurement, and construction activities
+necessary for the complete and operational delivery of the Booster Station, in
+accordance with the specifications listed in Appendix A (SAES-L-105, SAES-A-004).
+
+CLAUSE 7.2 - CONTRACT DURATION
+The Contract Period shall be twenty-four (24) months from the Effective Date,
+including a Mechanical Completion Milestone at Month 20.
+
+CLAUSE 12.4 - LIQUIDATED DAMAGES FOR DELAY
+In the event Contractor fails to achieve Mechanical Completion by the date specified
+in the Schedule, Contractor shall pay to Company, as liquidated damages and not as a
+penalty, an amount equal to one percent (1%) of the Contract Value for each calendar
+day of delay, without any cap on the maximum aggregate amount payable under this
+Clause.
+
+CLAUSE 15.1 - LIMITATION OF LIABILITY
+Except in cases of gross negligence, willful misconduct, or breach of confidentiality
+obligations, Contractor's total liability under this Contract shall not exceed the
+Contract Value.
+
+CLAUSE 18.3 - PERFORMANCE BOND
+Contractor shall provide, within fourteen (14) days of the Effective Date, an
+unconditional and irrevocable on-demand bank guarantee, payable at first written
+demand without proof or condition, in the amount of twenty percent (20%) of the
+Contract Value, valid for the full Contract Period plus twenty-four (24) months
+beyond Mechanical Completion.
+
+CLAUSE 21.5 - DEFECTS LIABILITY PERIOD
+The Defects Liability Period shall be twelve (12) months from the date of Mechanical
+Completion, during which Contractor shall remedy, at its own cost, any defect
+arising from faulty design, materials, or workmanship.
+
+CLAUSE 24.2 - PAYMENT TERMS
+Company shall pay undisputed invoices within forty-five (45) days from the date of
+receipt of a correct and complete invoice, subject to Company's standard invoice
+verification process.
+
+CLAUSE 27.1 - FORCE MAJEURE
+Neither Party shall be liable for any failure or delay in performance of its
+obligations under this Contract to the extent such failure or delay is caused by a
+Force Majeure Event, provided that the affected Party notifies the other Party in
+writing within seven (7) days of the occurrence of such event, and provided further
+that pandemics, epidemics, and governmental actions related to public health shall
+NOT be considered Force Majeure Events under this Contract.
+
+CLAUSE 30.4 - PRICE ADJUSTMENT
+The Contract Value is fixed and firm for the entire Contract Period. No price
+escalation, adjustment, or reimbursement shall be granted to Contractor for
+increases in the cost of labor, materials, fuel, or currency fluctuation, regardless
+of duration or magnitude of such increases.
+
+CLAUSE 33.2 - INDEMNIFICATION
+Contractor shall indemnify, defend, and hold harmless Company, its affiliates,
+officers, and employees from and against any and all claims, damages, losses, and
+expenses of any kind whatsoever, arising out of or in connection with the
+performance of the Work, regardless of whether such claims arise from the
+negligence, in whole or in part, of Company or any third party.
+
+CLAUSE 36.1 - RETENTION
+Company shall retain ten percent (10%) of the value of each invoice as retention
+money. Fifty percent (50%) of the accumulated retention shall be released upon
+Mechanical Completion, and the remaining fifty percent (50%) shall be released upon
+expiry of the Defects Liability Period, subject to Company's sole discretion to
+extend such release pending resolution of any outstanding claims.
+
+CLAUSE 39.3 - TERMINATION FOR CONVENIENCE
+Company may terminate this Contract, in whole or in part, at any time and for any
+reason, upon fourteen (14) days written notice to Contractor. In such event,
+Contractor shall be entitled to payment for Work properly performed up to the date
+of termination, and shall have no claim for loss of anticipated profit or any other
+consequential loss.
+
+CLAUSE 41.2 - SUBCONTRACTING
+Contractor shall not subcontract any part of the Work without Company's prior
+written consent, which consent shall not be unreasonably withheld. Contractor
+remains fully responsible for the acts and omissions of its Subcontractors as if
+they were its own.
+
+CLAUSE 44.1 - HSE COMPLIANCE
+Contractor shall comply with Company's HSE requirements, including Life Saving
+Rules, and shall report any Lost Time Incident within twenty-four (24) hours. Three
+(3) or more Lost Time Incidents within any rolling ninety (90) day period shall
+constitute a material breach of Contract entitling Company to suspend the Work at
+Contractor's sole cost, in addition to any Liquidated Damages accrued under Clause
+12.4 for resulting delay.
+
+CLAUSE 48.5 - GOVERNING LAW AND DISPUTE RESOLUTION
+This Contract shall be governed by the laws of the Kingdom of Saudi Arabia. Any
+dispute arising out of or in connection with this Contract shall be finally settled
+by arbitration in accordance with the Saudi Center for Commercial Arbitration (SCCA)
+Rules, seated in Dammam, Saudi Arabia.

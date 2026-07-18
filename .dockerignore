@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+uploads/*
+data/risk_report.md
+data/risk_report.json

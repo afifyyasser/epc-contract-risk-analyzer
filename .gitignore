@@ -1,0 +1,22 @@
+cd ~/projects/emkan
+cat > .gitignore << 'EOF'
+# بيئة بايثون
+venv/
+__pycache__/
+*.pyc
+
+# عقود حقيقية/حساسة - ماينفعش تترفع على GitHub خالص
+data/aramco_contract.pdf
+data/risk_report.md
+data/risk_report.json
+uploads/*
+!uploads/.gitkeep
+
+# ملفات نظام
+.DS_Store
+
+# مفاتيح API لو حطيتها في أي ملف .env مستقبلاً
+.env
+EOF
+*:Zone.Identifier
+مرجع_أواصر_لينكس.md

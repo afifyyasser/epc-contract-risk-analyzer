@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محلل مخاطر العقود</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #1a2129;
+    --border: #2a3441;
+    --text: #e6e9ec;
+    --text-dim: #8b95a1;
+    --accent: #3b82f6;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+    --green: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+  .container { max-width: 1000px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 40px; }
+  header h1 { font-size: 28px; margin-bottom: 8px; }
+  header p { color: var(--text-dim); font-size: 15px; }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+
+  .dropzone {
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--accent);
+    background: rgba(59, 130, 246, 0.05);
+  }
+  .dropzone p { color: var(--text-dim); margin: 8px 0 0; font-size: 14px; }
+  .dropzone .icon { font-size: 36px; }
+  #fileInput { display: none; }
+
+  #fileName {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--accent);
+    text-align: center;
+    display: none;
+  }
+
+  button.primary {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  button.primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  button.primary:not(:disabled):hover { opacity: 0.9; }
+
+  #progressSection { display: none; }
+  .progress-bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 16px 0 8px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s;
+  }
+  #progressText { font-size: 14px; color: var(--text-dim); text-align: center; }
+
+  #resultsSection { display: none; }
+  .summary-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .summary-card {
+    flex: 1;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .summary-card .count { font-size: 32px; font-weight: 700; }
+  .summary-card .label { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+  .summary-card.red { border-color: var(--red); }
+  .summary-card.red .count { color: var(--red); }
+  .summary-card.yellow { border-color: var(--yellow); }
+  .summary-card.yellow .count { color: var(--yellow); }
+  .summary-card.green { border-color: var(--green); }
+  .summary-card.green .count { color: var(--green); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 12px; text-align: right; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--text-dim); font-weight: 600; font-size: 13px; }
+  td.clause-id { color: var(--text-dim); white-space: nowrap; }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge.red { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+  .badge.yellow { background: rgba(245, 158, 11, 0.15); color: var(--yellow); }
+  .badge.green { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+
+  #errorBox {
+    display: none;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--red);
+    color: var(--red);
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🔍 محلل مخاطر العقود</h1>
+    <p>ارفع عقد EPC (PDF أو نص) وهيتم تحليله بندًا ببند وتصنيف كل بند حسب مستوى الخطورة</p>
+  </header>
+
+  <div class="panel">
+    <div class="dropzone" id="dropzone">
+      <div class="icon">📄</div>
+      <strong>اضغط لاختيار ملف أو اسحبه هنا</strong>
+      <p>PDF أو TXT</p>
+    </div>
+    <input type="file" id="fileInput" accept=".pdf,.txt">
+    <div id="fileName"></div>
+    <button class="primary" id="analyzeBtn" disabled>ابدأ التحليل</button>
+    <div id="errorBox"></div>
+  </div>
+
+  <div class="panel" id="progressSection">
+    <div id="progressLabel">جاري التحليل<span class="spinner"></span></div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div id="progressText">0 / 0 بند</div>
+  </div>
+
+  <div id="resultsSection">
+    <div class="summary-row">
+      <div class="summary-card red">
+        <div class="count" id="redCount">0</div>
+        <div class="label">🔴 خطر مرتفع</div>
+      </div>
+      <div class="summary-card yellow">
+        <div class="count" id="yellowCount">0</div>
+        <div class="label">🟡 يحتاج مراجعة</div>
+      </div>
+      <div class="summary-card green">
+        <div class="count" id="greenCount">0</div>
+        <div class="label">🟢 قياسي</div>
+      </div>
+    </div>
+
+    <div class="panel" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>البند</th>
+            <th>الخطورة</th>
+            <th>السبب</th>
+            <th>التوصية</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+const fileNameEl = document.getElementById('fileName');
+const analyzeBtn = document.getElementById('analyzeBtn');
+const errorBox = document.getElementById('errorBox');
+const progressSection = document.getElementById('progressSection');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+const resultsSection = document.getElementById('resultsSection');
+const resultsBody = document.getElementById('resultsBody');
+
+let selectedFile = null;
+
+dropzone.addEventListener('click', () => fileInput.click());
+dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+dropzone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropzone.classList.remove('dragover');
+  if (e.dataTransfer.files.length) setFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', () => {
+  if (fileInput.files.length) setFile(fileInput.files[0]);
+});
+
+function setFile(file) {
+  selectedFile = file;
+  fileNameEl.textContent = '✓ ' + file.name;
+  fileNameEl.style.display = 'block';
+  analyzeBtn.disabled = false;
+  errorBox.style.display = 'none';
+}
+
+analyzeBtn.addEventListener('click', async () => {
+  if (!selectedFile) return;
+
+  analyzeBtn.disabled = true;
+  errorBox.style.display = 'none';
+  resultsSection.style.display = 'none';
+  progressSection.style.display = 'block';
+  progressFill.style.width = '0%';
+  progressText.textContent = 'جاري رفع الملف...';
+
+  const formData = new FormData();
+  formData.append('file', selectedFile);
+
+  try {
+    const uploadRes = await fetch('/api/analyze', { method: 'POST', body: formData });
+    if (!uploadRes.ok) throw new Error('فشل رفع الملف');
+    const { job_id } = await uploadRes.json();
+
+    pollStatus(job_id);
+  } catch (err) {
+    showError(err.message);
+  }
+});
+
+async function pollStatus(jobId) {
+  try {
+    const res = await fetch(`/api/status/${jobId}`);
+    const data = await res.json();
+
+    if (data.status === 'error') {
+      showError(data.error || 'حدث خطأ أثناء التحليل');
+      return;
+    }
+
+    if (data.total > 0) {
+      const pct = Math.round((data.current / data.total) * 100);
+      progressFill.style.width = pct + '%';
+      progressText.textContent = `${data.current} / ${data.total} بند`;
+    }
+
+    if (data.status === 'done') {
+      progressSection.style.display = 'none';
+      showResults(data.report);
+      analyzeBtn.disabled = false;
+      return;
+    }
+
+    setTimeout(() => pollStatus(jobId), 1500);
+  } catch (err) {
+    showError('تعذّر الاتصال بالسيرفر');
+  }
+}
+
+function showError(message) {
+  progressSection.style.display = 'none';
+  errorBox.textContent = '❌ ' + message;
+  errorBox.style.display = 'block';
+  analyzeBtn.disabled = false;
+}
+
+function showResults(assessments) {
+  const order = { red: 0, yellow: 1, green: 2 };
+  const sorted = [...assessments].sort((a, b) => (order[a.risk_level] ?? 3) - (order[b.risk_level] ?? 3));
+
+  const counts = { red: 0, yellow: 0, green: 0 };
+  assessments.forEach(a => { if (counts[a.risk_level] !== undefined) counts[a.risk_level]++; });
+
+  document.getElementById('redCount').textContent = counts.red;
+  document.getElementById('yellowCount').textContent = counts.yellow;
+  document.getElementById('greenCount').textContent = counts.green;
+
+  const labels = { red: 'خطر مرتفع', yellow: 'يحتاج مراجعة', green: 'قياسي' };
+
+  resultsBody.innerHTML = sorted.map(a => `
+    <tr>
+      <td class="clause-id">${escapeHtml(a.clause_id)}<br><small>${escapeHtml(a.clause_title || '').slice(0, 60)}</small></td>
+      <td><span class="badge ${a.risk_level}">${labels[a.risk_level] || a.risk_level}</span></td>
+      <td>${escapeHtml(a.reasoning || '')}</td>
+      <td>${escapeHtml(a.recommendation || '')}</td>
+    </tr>
+  `).join('');
+
+  resultsSection.style.display = 'block';
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+</script>
+
+</body>
+</html>

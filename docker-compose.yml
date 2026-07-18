@@ -1,0 +1,18 @@
+services:
+  contract-risk-api:
+    build: .
+    container_name: contract-risk-api
+    ports:
+      - "8000:8000"
+    environment:
+      # بيقول لمكتبة ollama جوه الـ container تكلم أولاما الشغالة على الجهاز
+      # نفسه (برّه الـ container)، مش تدور على أولاما جوه الـ container ذاته
+      - OLLAMA_HOST=http://host.docker.internal:11435
+      # بيخلي أي عقد بترفعه أو تقارير بتتولد تفضل موجودة برّه الـ container
+      # (لو الـ container اتحذف، البيانات متضيعش)
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    extra_hosts:
+      # على WSL/Linux، host.docker.internal مش شغالة تلقائي زي Docker Desktop
+      # على ويندوز/ماك - السطر ده بيضيفها يدويًا. لو مش موجودة الفريق مش هيتأثر
+      - "host.docker.internal:host-gateway"
